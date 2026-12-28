@@ -1,5 +1,5 @@
 import { type SyntheticEvent, useState } from "react";
-import { useParams, useNavigate, useLocation } from "react-router-dom";
+import { useParams, useNavigate, useLocation } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Flex, Input, Button, StatusAlert } from "@/shared/ui";
 import { useUpdateAccount } from "@/entities/account";
@@ -28,14 +28,20 @@ export const EditPage = () => {
                 onError: (error) => {
                     console.error("Update error:", error);
                     setError(t("edit.errors.updateFailed"));
-                }
-            }
+                },
+            },
         );
     };
 
     return (
         <>
-            <StatusAlert message={error} variant="error" position="fixed" placement="bottom" offsetY={100}/>
+            <StatusAlert
+                message={error}
+                variant="error"
+                position="fixed"
+                placement="bottom"
+                offsetY={100}
+            />
 
             <Flex as="form" direction="column" gap="md" onSubmit={handleSubmit}>
                 <Input
@@ -44,11 +50,7 @@ export const EditPage = () => {
                     onChange={(e) => setNewName(e.target.value)}
                     disabled={isPending}
                 />
-                <Button 
-                    type="submit" 
-                    fullWidth 
-                    disabled={isPending || !newName.trim()}
-                >
+                <Button type="submit" fullWidth disabled={isPending || !newName.trim()}>
                     {isPending ? t("common.saving") : t("common.save")}
                 </Button>
             </Flex>

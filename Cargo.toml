@@ -1,15 +1,20 @@
 [workspace]
-members = ["core", "src-tauri"]
+members = ["core", "ui", "src-tauri"]
 resolver = "2"
 
 [workspace.dependencies]
-serde = { version = "1.0.228", features = ["derive"] }
-keyring = { version = "3.6.3", default-features = false, features = [] }
-rusqlite = { version = "0.39.0" }
+serde = { version = "1.0.230", features = ["derive"] }
+keyring = { version = "4.2.0", default-features = false, features = ["v1"] }
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
 
 [profile.release]
 strip = true
-opt-level = "z"
+opt-level = 3
 lto = true
 codegen-units = 1
 panic = "abort"

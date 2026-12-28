@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Flex, StatusAlert } from "@/shared/ui";
 import { QrScanner } from "@/features/QrScanner";
 import { FileQrSelector } from "@/features/FileQrSelector";
@@ -9,10 +9,13 @@ export const AddQrPage = () => {
     const navigate = useNavigate();
     const [error, setError] = useState<string>("");
 
-    const handleScan = useCallback((data: string) => {
-        if (!data) return;
-        navigate(ROUTES.ADD.QR.CONFIRM, { state: { qrData: data } });
-    }, [navigate]);
+    const handleScan = useCallback(
+        (data: string) => {
+            if (!data) return;
+            navigate(ROUTES.ADD.QR.CONFIRM, { state: { qrData: data } });
+        },
+        [navigate],
+    );
 
     const handleError = useCallback((err: Error) => {
         setError(err.message);
@@ -30,15 +33,9 @@ export const AddQrPage = () => {
             />
 
             <Flex direction="column" gap="xl" align="center" justify="center" mb="xl">
-                <QrScanner
-                    onScan={handleScan}
-                    onError={handleError}
-                />
+                <QrScanner onScan={handleScan} onError={handleError} />
 
-                <FileQrSelector
-                    onScan={handleScan}
-                    onError={handleError}
-                />
+                <FileQrSelector onScan={handleScan} onError={handleError} />
             </Flex>
         </>
     );

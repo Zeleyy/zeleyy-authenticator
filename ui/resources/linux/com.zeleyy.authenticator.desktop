@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Zeleyy Authenticator
+Comment=Two-factor authentication manager
+Exec=zeleyy-authenticator
+Icon=com.zeleyy.authenticator
+StartupWMClass=com.zeleyy.authenticator
+Categories=Utility;Security;
+Terminal=false

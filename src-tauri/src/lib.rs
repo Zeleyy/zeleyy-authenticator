@@ -1,6 +1,10 @@
 use tauri::Manager;
 use tauri_plugin_log::log;
-use zeleyy_authenticator_core as core_logic;
+use zeleyy_authenticator_core::{
+    self as core_logic,
+    db::{init_db, DbState},
+    DB_NAME,
+};
 
 mod commands;
 
@@ -11,8 +15,8 @@ pub fn run() {
     let builder = tauri::Builder::default()
         .plugin(
             tauri_plugin_log::Builder::new()
-            .level(tauri_plugin_log::log::LevelFilter::Info)
-            .build(),
+                .level(tauri_plugin_log::log::LevelFilter::Info)
+                .build(),
         )
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_clipboard_manager::init())
@@ -51,21 +55,18 @@ pub fn run() {
 
     builder
         .setup(move |app| {
-            log::info!("Setting up application...");
-            let app_path = app.path().app_local_data_dir()?;
-            std::fs::create_dir_all(&app_path)?;
-            log::info!("App data directory ready");
+            let data_root = app
+                .path()
+                .app_data_dir()
+                .expect("Failed to get app_data_dir");
 
-            let pool = match core_logic::initialize_db(&app_path, &master_key) {
-                Ok(pool) => pool,
-                Err(e) => {
-                    log::error!("Database init failed: {}", e);
-                    panic!("Database init failed: {}", e);
-                }
-            };
-            app.manage(pool);
+            std::fs::create_dir_all(&data_root).expect("Failed to create app_data_dir");
 
-            log::info!("Application setup completed");
+            let db_path = data_root.join(DB_NAME);
+            let conn = init_db(&db_path.to_string_lossy(), &master_key)
+                .expect("Failed to initialize database");
+            app.manage(DbState::new(conn));
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

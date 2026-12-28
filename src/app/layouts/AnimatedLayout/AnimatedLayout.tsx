@@ -1,6 +1,6 @@
 import styles from "./AnimatedLayout.module.scss";
 import { useState } from "react";
-import { useLocation, useOutlet, useMatches } from "react-router-dom";
+import { useLocation, useOutlet, useMatches } from "react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { DEFAULT_ORDER, ROUTES_ORDER } from "@/shared/config";
 import { usePageAnimation } from "@/shared/lib/hooks";
@@ -33,18 +33,23 @@ export const AnimatedLayout = () => {
 
     const [state, setState] = useState({
         prevIndex: currentIndex,
-        direction: "forward" as "forward" | "back"
+        direction: "forward" as "forward" | "back",
     });
 
     if (currentIndex !== state.prevIndex) {
         setState({
             prevIndex: currentIndex,
-            direction: currentIndex > state.prevIndex ? "forward" : "back"
+            direction: currentIndex > state.prevIndex ? "forward" : "back",
         });
     }
 
     return (
-        <AnimatePresence mode="wait" custom={state.direction} initial={false} presenceAffectsLayout={false}>
+        <AnimatePresence
+            mode="wait"
+            custom={state.direction}
+            initial={false}
+            presenceAffectsLayout={false}
+        >
             <motion.div
                 key={pageKey}
                 custom={state.direction}

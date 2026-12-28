@@ -1,6 +1,6 @@
 import styles from "./AddLayout.module.scss";
 import { useTranslation } from "react-i18next";
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import { Button, Flex } from "@/shared/ui";
 
 export const AddLayout = () => {
@@ -32,7 +32,7 @@ export const AddLayout = () => {
             </header>
 
             <Flex direction="column">
-                <Outlet/>
+                <Outlet />
             </Flex>
         </>
     );

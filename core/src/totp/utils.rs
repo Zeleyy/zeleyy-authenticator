@@ -1,7 +1,9 @@
-use base32::Alphabet;
-
 pub fn clean_secret(secret: &str) -> String {
-    secret.replace(" ", "").trim().to_uppercase()
+    secret
+        .chars()
+        .filter(|c| !c.is_whitespace())
+        .collect::<String>()
+        .to_uppercase()
 }
 
 pub fn validate_secret(cleaned_secret: &str) -> Result<Vec<u8>, String> {
@@ -9,6 +11,7 @@ pub fn validate_secret(cleaned_secret: &str) -> Result<Vec<u8>, String> {
         return Err("Secret cannot be empty".to_string());
     }
 
-    base32::decode(Alphabet::Rfc4648 { padding: false }, cleaned_secret)
-        .ok_or_else(|| "Invalid base32 secret".to_string())
+    base32::RFC4648
+        .decode(cleaned_secret)
+        .map_err(|e| format!("Invalid base32 secret: {e}"))
 }

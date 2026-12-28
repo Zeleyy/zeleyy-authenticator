@@ -1,6 +1,6 @@
 import styles from "./QrConfirmPage.module.scss";
 import { useEffect, useMemo, useState, type SyntheticEvent } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { useAddAccount, parseQrData } from "@/entities/account";
 import { Button, Flex, Input, StatusAlert } from "@/shared/ui";
@@ -14,7 +14,7 @@ export const QrConfirmPage = () => {
     const [accountName, setAccountName] = useState(initialData.accountName);
     const [error, setError] = useState("");
     const { mutate: addAccount, isPending, isSuccess } = useAddAccount();
-    
+
     useEffect(() => {
         if (isSuccess) return;
         if (!state?.qrData || !initialData.secret) {
@@ -25,15 +25,15 @@ export const QrConfirmPage = () => {
     const handleSubmit = (e: SyntheticEvent) => {
         e.preventDefault();
         const trimmedName = accountName.trim();
-        
+
         if (trimmedName.length === 0) return setError(t("add.manual.errors.nameTooShort"));
 
         addAccount(
             { ...initialData, accountName: trimmedName },
             {
                 onSuccess: () => navigate(ROUTES.HOME, { replace: true }),
-                onError: (err: Error) => setError(err.message || t("errors.unknown"))
-            }
+                onError: (err: Error) => setError(err.message || t("errors.unknown")),
+            },
         );
     };
 
@@ -41,11 +41,11 @@ export const QrConfirmPage = () => {
 
     return (
         <>
-            <StatusAlert 
-                message={error} 
-                variant="error" 
-                position="fixed" 
-                placement="bottom" 
+            <StatusAlert
+                message={error}
+                variant="error"
+                position="fixed"
+                placement="bottom"
                 offsetY={100}
             />
 
@@ -61,12 +61,8 @@ export const QrConfirmPage = () => {
                         disabled={isPending}
                         autoFocus
                     />
-                    
-                    <Button
-                        type="submit"
-                        fullWidth
-                        disabled={isPending || !isValid}
-                    >
+
+                    <Button type="submit" fullWidth disabled={isPending || !isValid}>
                         {t("common.save")}
                     </Button>
                 </Flex>

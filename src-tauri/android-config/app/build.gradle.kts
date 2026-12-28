@@ -15,10 +15,10 @@ val tauriProperties = Properties().apply {
 
 android {
     compileSdk = 36
-    namespace = "ru.zeleyy.zeleyy_authenticator"
+    namespace = "com.zeleyy.authenticator"
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "ru.zeleyy.zeleyy_authenticator"
+        applicationId = "com.zeleyy.authenticator"
         minSdk = 26
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

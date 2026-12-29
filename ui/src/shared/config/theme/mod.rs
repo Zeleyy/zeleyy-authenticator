@@ -22,5 +22,13 @@ pub(super) fn apply_theme(mode: ThemeMode, brand: Oklch, cx: &mut App) {
     kit_theme.danger = app_theme.danger;
     kit_theme.danger_foreground = app_theme.text_on_danger;
 
+    kit_theme.caret = app_theme.primary;
+    kit_theme.selection = app_theme.primary.opacity(0.7);
+
+    kit_theme.popover = app_theme.bg_secondary;
+
+    kit_theme.accent = app_theme.bg_primary;
+    kit_theme.accent_foreground = app_theme.text_primary;
+
     cx.set_global(app_theme);
 }

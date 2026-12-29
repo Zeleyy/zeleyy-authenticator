@@ -1,7 +1,10 @@
 use gpui_kit::{
-    App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement, RenderOnce,
-    SharedString, StatefulInteractiveElement, Styled, Window, base::StyledExt, div,
-    prelude::FluentBuilder, px, relative, svg, transparent_black,
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement,
+    RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window,
+    base::{Selectable, StyledExt},
+    div,
+    prelude::FluentBuilder,
+    px, relative, svg, transparent_black,
 };
 
 use crate::shared::AppTheme;
@@ -30,10 +33,12 @@ pub struct Button {
     id: ElementId,
     label: Option<SharedString>,
     icon: Option<&'static str>,
+    children: Vec<AnyElement>,
     variant: ButtonVariant,
     size: ButtonSize,
     disabled: bool,
     full_width: bool,
+    selected: bool,
     on_click: Option<Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>>,
 }
 
@@ -43,10 +48,12 @@ impl Button {
             id: id.into(),
             label: None,
             icon: None,
+            children: Vec::new(),
             variant: ButtonVariant::default(),
             size: ButtonSize::default(),
             disabled: false,
             full_width: false,
+            selected: false,
             on_click: None,
         }
     }
@@ -106,6 +113,23 @@ impl Button {
     ) -> Self {
         self.on_click = Some(Box::new(handler));
         self
+    }
+}
+
+impl ParentElement for Button {
+    fn extend(&mut self, elements: impl IntoIterator<Item = AnyElement>) {
+        self.children.extend(elements);
+    }
+}
+
+impl Selectable for Button {
+    fn selected(mut self, selected: bool) -> Self {
+        self.selected = selected;
+        self
+    }
+
+    fn is_selected(&self) -> bool {
+        self.selected
     }
 }
 
@@ -183,10 +207,17 @@ impl RenderOnce for Button {
             .when_some(border, |this, border_color| {
                 this.border_1().border_color(border_color)
             })
+            .when(self.children.is_empty(), |this| this.justify_center())
+            .when_some(self.icon, |this, path| {
+                this.child(svg().size(icon_size).text_color(text_color).path(path))
+            })
+            .when_some(self.label, |this, label| this.child(label))
+            .children(self.children)
+            .when(self.selected, |this| this.bg(active_bg))
             .when(self.disabled, |this| {
                 this.opacity(0.45).cursor_not_allowed()
             })
-            .when(!self.disabled, |this| {
+            .when(!self.disabled && !self.selected, |this| {
                 this.cursor_pointer()
                     .hover(move |s| s.bg(hover_bg))
                     .active(move |s| s.bg(active_bg))
@@ -197,6 +228,5 @@ impl RenderOnce for Button {
             .when_some(self.icon, |this, path| {
                 this.child(svg().size(icon_size).text_color(text_color).path(path))
             })
-            .when_some(self.label, |this, label| this.child(label))
     }
 }

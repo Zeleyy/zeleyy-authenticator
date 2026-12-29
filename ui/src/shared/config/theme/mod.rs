@@ -1,10 +1,12 @@
+use ::palette::Oklch;
 use gpui_kit::{App, component::Theme};
-pub use palette::{AppTheme, BrandScheme, ThemeMode};
+
+pub use self::palette::{AppTheme, ColorScheme, DEFAULT_CUSTOM_COLOR, ThemeMode};
 
 pub mod palette;
 
-pub fn apply_theme(mode: ThemeMode, scheme: BrandScheme, cx: &mut App) {
-    let app_theme = AppTheme::generate(mode, scheme);
+pub(super) fn apply_theme(mode: ThemeMode, brand: Oklch, cx: &mut App) {
+    let app_theme = AppTheme::generate(mode, brand);
 
     let kit_theme = Theme::global_mut(cx);
 
@@ -21,6 +23,4 @@ pub fn apply_theme(mode: ThemeMode, scheme: BrandScheme, cx: &mut App) {
     kit_theme.danger_foreground = app_theme.text_on_danger;
 
     cx.set_global(app_theme);
-
-    cx.refresh_windows();
 }

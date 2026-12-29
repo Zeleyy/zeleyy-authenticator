@@ -1,43 +1,60 @@
 use gpui_kit::{Hsla, Rgba, hsla};
 use palette::{FromColor, Oklch, Srgba};
+use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+pub const DEFAULT_CUSTOM_COLOR: &str = "#ec4899";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ThemeMode {
     Dark,
     Light,
 }
 
-#[derive(Clone, Copy, PartialEq)]
-pub enum BrandScheme {
-    Orange,
-    Green,
-    Purple,
-    Blue,
-    Custom(Oklch),
+impl ThemeMode {
+    pub fn toggle(self) -> Self {
+        match self {
+            Self::Dark => Self::Light,
+            Self::Light => Self::Dark,
+        }
+    }
 }
 
-impl BrandScheme {
-    pub fn to_oklch(self) -> Oklch {
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ColorScheme {
+    Green,
+    Orange,
+    Purple,
+    Blue,
+    Custom,
+}
+
+impl ColorScheme {
+    /// `custom_color` используется только для `Custom`.
+    /// Если hex некорректный, берётся зелёный.
+    pub fn to_oklch(self, custom_color: &str) -> Oklch {
+        let green = Oklch::new(0.86, 0.23, 150.4);
         match self {
+            Self::Green => green,
             Self::Orange => Oklch::new(0.68, 0.22, 38.8),
-            Self::Green => Oklch::new(0.86, 0.23, 150.4),
             Self::Purple => Oklch::new(0.74, 0.23, 305.0),
             Self::Blue => Oklch::new(0.75, 0.20, 250.0),
-            Self::Custom(c) => c,
+            Self::Custom => hex_to_oklch(custom_color).unwrap_or(green),
         }
     }
+}
 
-    pub fn from_hex(hex: &str) -> Option<Self> {
-        let hex = hex.trim().trim_start_matches('#');
-        if hex.len() != 6 {
-            return None;
-        }
-        let r = u8::from_str_radix(&hex[0..2], 16).ok()? as f32 / 255.0;
-        let g = u8::from_str_radix(&hex[2..4], 16).ok()? as f32 / 255.0;
-        let b = u8::from_str_radix(&hex[4..6], 16).ok()? as f32 / 255.0;
-
-        Some(Self::Custom(Oklch::from_color(Srgba::new(r, g, b, 1.0))))
+pub fn hex_to_oklch(hex: &str) -> Option<Oklch> {
+    let hex = hex.trim().trim_start_matches('#');
+    if hex.len() != 6 || !hex.is_ascii() {
+        return None;
     }
+    let r = u8::from_str_radix(&hex[0..2], 16).ok()? as f32 / 255.0;
+    let g = u8::from_str_radix(&hex[2..4], 16).ok()? as f32 / 255.0;
+    let b = u8::from_str_radix(&hex[4..6], 16).ok()? as f32 / 255.0;
+
+    Some(Oklch::from_color(Srgba::new(r, g, b, 1.0)))
 }
 
 fn oklch_to_hsla(color: Oklch, alpha: f32) -> Hsla {
@@ -62,12 +79,10 @@ fn contrast_text(bg: Oklch) -> Hsla {
 
 #[derive(Clone)]
 pub struct AppTheme {
-    pub mode: ThemeMode,
-    pub brand: BrandScheme,
-
     // Фоны
     pub bg_primary: Hsla,
     pub bg_secondary: Hsla,
+    pub bg_secondary_hover: Hsla,
     pub bg_surface: Hsla,
     pub bg_surface_hover: Hsla,
     pub backdrop: Hsla,
@@ -93,6 +108,7 @@ pub struct AppTheme {
     pub success: Hsla,
     pub error: Hsla,
     pub danger: Hsla,
+    pub danger_hover: Hsla,
     pub text_on_danger: Hsla,
 
     // Границы и скроллбары
@@ -105,8 +121,7 @@ pub struct AppTheme {
 impl gpui_kit::Global for AppTheme {}
 
 impl AppTheme {
-    pub fn generate(mode: ThemeMode, scheme: BrandScheme) -> Self {
-        let brand = scheme.to_oklch();
+    pub fn generate(mode: ThemeMode, brand: Oklch) -> Self {
         let hue = brand.hue;
         let neutral_chroma = 0.006;
 
@@ -140,6 +155,12 @@ impl AppTheme {
 
         let success_oklch = Oklch::new(status_l, status_c, 148.0);
         let error_oklch = Oklch::new(status_l, status_c, 25.0);
+
+        let danger_oklch = match mode {
+            ThemeMode::Dark => Oklch::new(0.58, 0.21, 25.0),
+            ThemeMode::Light => Oklch::new(0.54, 0.21, 25.0),
+        };
+        let danger_hover_oklch = Oklch::new(danger_oklch.l - 0.06, danger_oklch.chroma, 25.0);
 
         let (
             bg_primary,
@@ -182,11 +203,15 @@ impl AppTheme {
             ),
         };
 
+        let bg_secondary_hover = match mode {
+            ThemeMode::Dark => n700,
+            ThemeMode::Light => n200,
+        };
+
         Self {
-            mode,
-            brand: scheme,
             bg_primary,
             bg_secondary,
+            bg_secondary_hover,
             bg_surface,
             bg_surface_hover,
             backdrop,
@@ -204,8 +229,9 @@ impl AppTheme {
             text_on_accent: contrast_text(accent_oklch),
             success: oklch_to_hsla(success_oklch, 1.0),
             error: oklch_to_hsla(error_oklch, 1.0),
-            danger: oklch_to_hsla(error_oklch, 1.0),
-            text_on_danger: n50,
+            danger: oklch_to_hsla(danger_oklch, 1.0),
+            danger_hover: oklch_to_hsla(danger_hover_oklch, 1.0),
+            text_on_danger: contrast_text(danger_oklch),
             border_subtle,
             border_strong,
             scrollbar_thumb,

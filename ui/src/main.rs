@@ -4,21 +4,20 @@ use gpui_kit::{
     App, AppContext, Bounds, TaskExt, TitlebarOptions, WindowBounds, WindowOptions, point, px, size,
 };
 use ui::app::MainWindow;
-use ui::shared::AppAssets;
-use ui::theme::{BrandScheme, ThemeMode, apply_theme};
+use ui::shared::{APP_ID, AppAssets, config};
 
 fn main() {
     gpui_kit::application()
         .with_assets(AppAssets)
         .run(|cx: &mut App| {
             gpui_kit::init(cx);
-            apply_theme(ThemeMode::Dark, BrandScheme::Orange, cx);
+            config::init(cx);
 
             let bounds = Bounds::centered(None, size(px(900.0), px(600.0)), cx);
 
             gpui_kit::open_window(
                 WindowOptions {
-                    app_id: Some("com.zeleyy.authenticator".into()),
+                    app_id: Some(APP_ID.into()),
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
                     window_min_size: Some(size(px(300.0), px(400.0))),
                     titlebar: Some(TitlebarOptions {

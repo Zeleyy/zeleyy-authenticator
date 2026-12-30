@@ -225,8 +225,5 @@ impl RenderOnce for Button {
                         this.on_click(move |ev, window, cx| handler(ev, window, cx))
                     })
             })
-            .when_some(self.icon, |this, path| {
-                this.child(svg().size(icon_size).text_color(text_color).path(path))
-            })
     }
 }

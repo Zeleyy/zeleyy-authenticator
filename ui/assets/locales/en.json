@@ -1,9 +1,9 @@
 {
     "common": {
-        "appName": "Zeleyy Authenticator",
+        "app_name": "Zeleyy Authenticator",
         "menu": "Menu",
         "cancel": "Cancel",
-        "inDevelopment": "In development...",
+        "in_development": "In development...",
         "save": "Save",
         "saving": "Saving...",
         "edit": "Edit",
@@ -17,10 +17,10 @@
         "cancel": "Cancel",
         "reason": {
             "default": "Please verify your identity to continue",
-            "enableBiometry": "Confirm your identity to enable biometric login",
-            "disableBiometry": "Confirm your identity to disable biometric login"
+            "enable_biometry": "Confirm your identity to enable biometric login",
+            "disable_biometry": "Confirm your identity to disable biometric login"
         },
-        "lockScreen": {
+        "lock_screen": {
             "loading": "Authentication required",
             "verify": "Verify"
         }
@@ -30,9 +30,9 @@
             "placeholder": "Search"
         },
         "copied": "Copied to clipboard",
-        "addButton": "Add account",
+        "add_button": "Add account",
         "empty": "There are no accounts here yet",
-        "deleteModal": {
+        "delete_modal": {
             "confirm": "Delete \"{{name}}\"?",
             "error": "Failed to delete account"
         }
@@ -42,8 +42,16 @@
         "appearance": {
             "title": "Appearance",
             "theme": {
-                "label": "Theme",
-                "description": "Choose interface color scheme"
+                "title": "Theme",
+                "dark": "Dark",
+                "light": "Light"
+            },
+            "color_scheme": {
+                "title": "Color scheme",
+                "orange": "Orange",
+                "green": "Green",
+                "purple": "Purple",
+                "blue": "Blue"
             },
             "language": {
                 "label": "Language",
@@ -86,9 +94,9 @@
                 "current": "Current version",
                 "latest": "Latest version",
                 "available": "New version available!",
-                "notAvailable": "You have the latest version",
-                "updateButton": "Update",
-                "goToReleases": "Go to Releases"
+                "not_available": "You have the latest version",
+                "update_button": "Update",
+                "go_to_releases": "Go to Releases"
             }
         },
         "links": {
@@ -118,7 +126,7 @@
             "qr": "By QR"
         },
         "manual": {
-            "accountName": {
+            "account_name": {
                 "placeholder": "Name (e.g. GitHub)"
             },
             "secret": {
@@ -127,19 +135,19 @@
             "submit": "Add account",
             "submitting": "Adding...",
             "errors": {
-                "nameTooShort": "Name is too short",
-                "secretTooShort": "Secret must be at least 16 characters"
+                "name_too_short": "Name is too short",
+                "secret_too_short": "Secret must be at least 16 characters"
             }
         },
         "qr": {
-            "selectFromGallery": "Choose from gallery",
+            "select_from_gallery": "Choose from gallery",
             "errors": {
-                "notFound": "No QR code found in this image",
-                "desktopNotSupported": "QR code scanning is not yet available on PC"
+                "not_found": "No QR code found in this image",
+                "desktop_not_supported": "QR code scanning is not yet available on PC"
             },
             "confirm": {
                 "title": "Confirm QR Code",
-                "accountName": {
+                "account_name": {
                     "placeholder": "Name (e.g. GitHub)"
                 }
             }
@@ -151,9 +159,9 @@
             "placeholder": "New name"
         },
         "errors": {
-            "accountIdNotFound": "Account ID not found",
-            "nameTooShort": "Name is too short",
-            "updateFailed": "Failed to update account"
+            "account_id_not_found": "Account ID not found",
+            "name_too_short": "Name is too short",
+            "update_failed": "Failed to update account"
         }
     }
 }

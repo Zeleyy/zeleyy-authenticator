@@ -1,6 +1,6 @@
 use gpui_kit::{
-    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, ParentElement,
-    RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window,
+    AnyElement, App, ClickEvent, ElementId, InteractiveElement, IntoElement, MouseButton,
+    ParentElement, RenderOnce, SharedString, StatefulInteractiveElement, Styled, Window,
     base::{Selectable, StyledExt},
     div,
     prelude::FluentBuilder,
@@ -39,6 +39,7 @@ pub struct Button {
     disabled: bool,
     full_width: bool,
     selected: bool,
+    stop_propagation: bool,
     on_click: Option<Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>>,
 }
 
@@ -54,6 +55,7 @@ impl Button {
             disabled: false,
             full_width: false,
             selected: false,
+            stop_propagation: false,
             on_click: None,
         }
     }
@@ -104,6 +106,11 @@ impl Button {
 
     pub fn full_width(mut self) -> Self {
         self.full_width = true;
+        self
+    }
+
+    pub fn stop_propagation(mut self) -> Self {
+        self.stop_propagation = true;
         self
     }
 
@@ -221,6 +228,11 @@ impl RenderOnce for Button {
                 this.cursor_pointer()
                     .hover(move |s| s.bg(hover_bg))
                     .active(move |s| s.bg(active_bg))
+                    .when(self.stop_propagation, |this| {
+                        this.on_mouse_down(MouseButton::Left, |_, _, cx| {
+                            cx.stop_propagation();
+                        })
+                    })
                     .when_some(self.on_click, |this, handler| {
                         this.on_click(move |ev, window, cx| handler(ev, window, cx))
                     })

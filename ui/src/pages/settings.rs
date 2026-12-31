@@ -1,16 +1,19 @@
 use gpui_kit::{
     AppContext, Context, Entity, ParentElement, Render, Styled, Window,
     base::{StyledExt, input::InputState},
-    div, px,
+    div,
+    prelude::FluentBuilder,
+    px,
 };
 
 use crate::{
     app::routes::{Route, navigate},
     shared::{
-        AppConfig, AppTheme, ColorScheme, DEFAULT_CUSTOM_COLOR, I18n, Locale,
+        AppConfig, AppTheme, ColorScheme, DEFAULT_CUSTOM_COLOR, I18n, Locale, ThemeMode,
         theme::palette::hex_to_oklch,
-        ui::{Button, ButtonVariant, Input, Select},
+        ui::{Button, Input, Select, container},
     },
+    widgets::{settings_group_title::settings_group_title, settings_section::SettingsSection},
 };
 
 pub struct SettingsPage {
@@ -37,6 +40,7 @@ impl Render for SettingsPage {
     ) -> impl gpui_kit::prelude::IntoElement {
         let theme = cx.global::<AppTheme>().clone();
         let t = cx.global::<I18n>();
+        let config = cx.global::<AppConfig>();
         let current_locale = cx.global::<AppConfig>().language;
 
         div()
@@ -45,6 +49,7 @@ impl Render for SettingsPage {
                     .flex()
                     .gap_1()
                     .items_center()
+                    .p_2()
                     .child(
                         Button::new("back-button")
                             .ghost()
@@ -56,54 +61,147 @@ impl Render for SettingsPage {
                     .child(div().flex_1().text_lg().child(t.settings.title.clone())),
             )
             .child(
-                div()
+                container()
                     .flex()
                     .flex_col()
                     .flex_1()
                     .p_3()
                     .gap_4()
                     .child(
+                        SettingsSection::new("appearance", t.settings.appearance.title.clone())
+                            .icon("icons/sparkles.svg")
+                            .child(
+                                settings_group_title(
+                                    &theme,
+                                    t.settings.appearance.theme.title.clone(),
+                                )
+                                .child(
+                                    div()
+                                        .flex()
+                                        .gap_1()
+                                        .child(
+                                            Button::new("theme-dark")
+                                                .label(t.settings.appearance.theme.dark.clone())
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.theme = ThemeMode::Dark
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.theme == ThemeMode::Dark,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        )
+                                        .child(
+                                            Button::new("theme-light")
+                                                .label(t.settings.appearance.theme.light.clone())
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.theme = ThemeMode::Light
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.theme == ThemeMode::Light,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        ),
+                                ),
+                            )
+                            .child(
+                                settings_group_title(
+                                    &theme,
+                                    t.settings.appearance.color_scheme.title.clone(),
+                                )
+                                .child(
+                                    div()
+                                        .flex()
+                                        .gap_1()
+                                        .child(
+                                            Button::new("color-green")
+                                                .label(
+                                                    t.settings
+                                                        .appearance
+                                                        .color_scheme
+                                                        .green
+                                                        .clone(),
+                                                )
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.color_scheme = ColorScheme::Green
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.color_scheme == ColorScheme::Green,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        )
+                                        .child(
+                                            Button::new("color-orange")
+                                                .label(
+                                                    t.settings
+                                                        .appearance
+                                                        .color_scheme
+                                                        .orange
+                                                        .clone(),
+                                                )
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.color_scheme = ColorScheme::Orange
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.color_scheme == ColorScheme::Orange,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        )
+                                        .child(
+                                            Button::new("color-purple")
+                                                .label(
+                                                    t.settings
+                                                        .appearance
+                                                        .color_scheme
+                                                        .purple
+                                                        .clone(),
+                                                )
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.color_scheme = ColorScheme::Purple
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.color_scheme == ColorScheme::Purple,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        )
+                                        .child(
+                                            Button::new("color-blue")
+                                                .label(
+                                                    t.settings.appearance.color_scheme.blue.clone(),
+                                                )
+                                                .on_click(|_, _, cx| {
+                                                    AppConfig::update(cx, |c| {
+                                                        c.color_scheme = ColorScheme::Blue
+                                                    });
+                                                })
+                                                .when_else(
+                                                    config.color_scheme == ColorScheme::Blue,
+                                                    |this| this.primary(),
+                                                    |this| this.secondary(),
+                                                ),
+                                        ),
+                                ),
+                            ),
+                    )
+                    .child(
                         div().flex().gap_2().child(
                             div()
                                 .flex()
                                 .flex_col()
-                                .child(Button::new("brand-green").label("Green").on_click(
-                                    |_, _, cx| {
-                                        AppConfig::update(cx, |c| {
-                                            c.color_scheme = ColorScheme::Green
-                                        });
-                                    },
-                                ))
-                                .child(
-                                    Button::new("brand-orange")
-                                        .variant(ButtonVariant::Secondary)
-                                        .label("Orange")
-                                        .on_click(|_, _, cx| {
-                                            AppConfig::update(cx, |c| {
-                                                c.color_scheme = ColorScheme::Orange
-                                            });
-                                        }),
-                                )
-                                .child(
-                                    Button::new("brand-purple")
-                                        .variant(ButtonVariant::Ghost)
-                                        .label("Purple")
-                                        .on_click(|_, _, cx| {
-                                            AppConfig::update(cx, |c| {
-                                                c.color_scheme = ColorScheme::Purple
-                                            });
-                                        }),
-                                )
-                                .child(
-                                    Button::new("brand-blue")
-                                        .variant(ButtonVariant::Danger)
-                                        .label("Blue")
-                                        .on_click(|_, _, cx| {
-                                            AppConfig::update(cx, |c| {
-                                                c.color_scheme = ColorScheme::Blue
-                                            });
-                                        }),
-                                )
                                 .child(
                                     div()
                                         .flex()

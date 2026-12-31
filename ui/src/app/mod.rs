@@ -1,4 +1,7 @@
-use gpui_kit::*;
+use gpui_kit::{
+    AppContext, Context, InteractiveElement, IntoElement, MouseButton, ParentElement, Render,
+    Styled, Subscription, Window, div,
+};
 
 pub mod routes;
 
@@ -36,6 +39,9 @@ impl Render for MainWindow {
             .size_full()
             .bg(theme.bg_primary)
             .text_color(theme.text_primary)
+            .on_mouse_down(MouseButton::Left, |_, window, cx| {
+                window.blur(cx);
+            })
             .child(titlebar(window, &theme, cx))
             .child(
                 div()
@@ -44,9 +50,6 @@ impl Render for MainWindow {
                     .flex_1()
                     .min_h_0()
                     .w_full()
-                    .max_w(px(1200.))
-                    .mx_auto()
-                    .p_2()
                     .child(current_page),
             )
     }

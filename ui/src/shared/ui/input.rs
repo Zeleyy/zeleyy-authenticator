@@ -1,5 +1,6 @@
 use gpui_kit::{
-    App, Entity, Focusable, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window,
+    AnyElement, App, Entity, Focusable, InteractiveElement, IntoElement, MouseButton,
+    ParentElement, RenderOnce, SharedString, Styled, Window,
     component::input::{Input as KitInput, InputState},
     div,
     prelude::FluentBuilder,
@@ -11,25 +12,25 @@ use crate::shared::AppTheme;
 #[derive(IntoElement)]
 pub struct Input {
     state: Entity<InputState>,
-    placeholder: Option<SharedString>,
     disabled: bool,
     error: Option<SharedString>,
     is_password: bool,
+    prefix: Option<AnyElement>,
 }
 
 impl Input {
     pub fn new(state: &Entity<InputState>) -> Self {
         Self {
             state: state.clone(),
-            placeholder: None,
             disabled: false,
             error: None,
             is_password: false,
+            prefix: None,
         }
     }
 
-    pub fn placeholder(mut self, text: impl Into<SharedString>) -> Self {
-        self.placeholder = Some(text.into());
+    pub fn prefix(mut self, element: impl IntoElement) -> Self {
+        self.prefix = Some(element.into_any_element());
         self
     }
 
@@ -53,8 +54,8 @@ impl RenderOnce for Input {
     fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
         let theme = cx.global::<AppTheme>();
         let has_error = self.error.is_some();
-
         let is_focused = self.state.read(cx).focus_handle(cx).is_focused(window);
+
         let border_color = if has_error {
             theme.danger
         } else if is_focused {
@@ -68,6 +69,9 @@ impl RenderOnce for Input {
             .flex_col()
             .gap(rems(0.25))
             .w_full()
+            .on_mouse_down(MouseButton::Left, |_, _, cx| {
+                cx.stop_propagation();
+            })
             .child(
                 KitInput::new(&self.state)
                     .appearance(false)
@@ -76,11 +80,12 @@ impl RenderOnce for Input {
                     .border_1()
                     .border_color(border_color)
                     .rounded(rems(0.5))
-                    .px(rems(0.75))
-                    .py(rems(0.75))
+                    .px(rems(0.5))
+                    .py(rems(0.5))
                     .text_size(rems(1.0))
                     .text_color(theme.text_primary)
                     .disabled(self.disabled)
+                    .when_some(self.prefix, |this, prefix| this.prefix(prefix))
                     .when(self.disabled, |this| this.opacity(0.6)),
             )
             .when_some(self.error, |this, err_text| {

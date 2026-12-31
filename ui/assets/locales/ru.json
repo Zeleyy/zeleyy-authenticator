@@ -1,9 +1,9 @@
 {
     "common": {
-        "appName": "Zeleyy Authenticator",
+        "app_name": "Zeleyy Authenticator",
         "menu": "Меню",
         "cancel": "Отмена",
-        "inDevelopment": "В разработке...",
+        "in_development": "В разработке...",
         "save": "Сохранить",
         "saving": "Сохранение...",
         "edit": "Изменить",
@@ -17,10 +17,10 @@
         "cancel": "Отмена",
         "reason": {
             "default": "Подтвердите личность для доступа",
-            "enableBiometry": "Подтвердите личность для включения биометрии",
-            "disableBiometry": "Подтвердите личность для отключения биометрии"
+            "enable_biometry": "Подтвердите личность для включения биометрии",
+            "disable_biometry": "Подтвердите личность для отключения биометрии"
         },
-        "lockScreen": {
+        "lock_screen": {
             "loading": "Требуется подтверждение",
             "verify": "Подтвердить"
         }
@@ -30,9 +30,9 @@
             "placeholder": "Введите запрос"
         },
         "copied": "Скопировано в буфер обмена",
-        "addButton": "Добавить аккаунт",
+        "add_button": "Добавить аккаунт",
         "empty": "Здесь пока нет аккаунтов",
-        "deleteModal": {
+        "delete_modal": {
             "confirm": "Удалить аккаунт \"{{name}}\"?",
             "error": "Не удалось удалить аккаунт"
         }
@@ -40,10 +40,18 @@
     "settings": {
         "title": "Настройки",
         "appearance": {
-            "title": "Внешний вид",
+            "title": "Оформление",
             "theme": {
-                "label": "Тема оформления",
-                "description": "Выберите цветовую схему интерфейса"
+                "title": "Тема",
+                "dark": "Тёмная",
+                "light": "Светлая"
+            },
+            "color_scheme": {
+                "title": "Цветовая схема",
+                "orange": "Оранжевая",
+                "green": "Зелёная",
+                "purple": "Фиолетовая",
+                "blue": "Синяя"
             },
             "language": {
                 "label": "Язык",
@@ -86,9 +94,9 @@
                 "current": "Текущая версия",
                 "latest": "Последняя версия",
                 "available": "Доступна новая версия!",
-                "notAvailable": "У вас последняя версия",
-                "updateButton": "Обновить",
-                "goToReleases": "Перейти к релизам"
+                "not_available": "У вас последняя версия",
+                "update_button": "Обновить",
+                "go_to_releases": "Перейти к релизам"
             }
         },
         "links": {
@@ -118,7 +126,7 @@
             "qr": "По QR"
         },
         "manual": {
-            "accountName": {
+            "account_name": {
                 "placeholder": "Название (например, GitHub)"
             },
             "secret": {
@@ -127,19 +135,19 @@
             "submit": "Добавить аккаунт",
             "submitting": "Добавление...",
             "errors": {
-                "nameTooShort": "Название слишком короткое",
-                "secretTooShort": "Ключ должен быть не менее 16 символов"
+                "name_too_short": "Название слишком короткое",
+                "secret_too_short": "Ключ должен быть не менее 16 символов"
             }
         },
         "qr": {
-            "selectFromGallery": "Выбрать из галереи",
+            "select_from_gallery": "Выбрать из галереи",
             "errors": {
-                "notFound": "QR-код не найден на изображении",
-                "desktopNotSupported": "Сканирование QR-кода пока недоступно на пк"
+                "not_found": "QR-код не найден на изображении",
+                "desktop_not_supported": "Сканирование QR-кода пока недоступно на пк"
             },
             "confirm": {
                 "title": "Подтверждение QR",
-                "accountName": {
+                "account_name": {
                     "placeholder": "Название (например, GitHub)"
                 }
             }
@@ -151,9 +159,9 @@
             "placeholder": "Новое название"
         },
         "errors": {
-            "accountIdNotFound": "ID аккаунта не найден",
-            "nameTooShort": "Название слишком короткое",
-            "updateFailed": "Не удалось обновить аккаунт"
+            "account_id_not_found": "ID аккаунта не найден",
+            "name_too_short": "Название слишком короткое",
+            "update_failed": "Не удалось обновить аккаунт"
         }
     }
 }

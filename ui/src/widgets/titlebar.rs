@@ -15,6 +15,7 @@ pub fn titlebar(window: &Window, theme: &AppTheme, cx: &App) -> impl IntoElement
         .justify_between()
         .h(px(34.0))
         .w_full()
+        .overflow_hidden()
         .bg(theme.bg_secondary)
         .border_b_1()
         .border_color(theme.border_strong)
@@ -23,6 +24,7 @@ pub fn titlebar(window: &Window, theme: &AppTheme, cx: &App) -> impl IntoElement
             div()
                 .flex()
                 .items_center()
+                .flex_shrink_0()
                 .h_full()
                 .child(theme_toggle(mode, theme))
                 .when(!cfg!(target_os = "macos"), |this| {
@@ -64,12 +66,15 @@ fn drag_area(theme: &AppTheme) -> impl IntoElement {
         .items_center()
         .gap_2()
         .flex_1()
+        .min_w_0()
+        .overflow_hidden()
         .h_full()
         .px_3()
         .window_control_area(WindowControlArea::Drag)
         .child(
             svg()
                 .size(px(16.0))
+                .flex_shrink_0()
                 .text_color(theme.primary)
                 .path("icons/icon.svg"),
         )
@@ -78,6 +83,7 @@ fn drag_area(theme: &AppTheme) -> impl IntoElement {
                 .text_xs()
                 .line_height(relative(1.0))
                 .font_semibold()
+                .whitespace_nowrap()
                 .text_color(theme.text_primary)
                 .child("Zeleyy Authenticator"),
         )

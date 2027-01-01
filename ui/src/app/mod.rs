@@ -1,27 +1,34 @@
 use gpui_kit::{
-    AppContext, Context, InteractiveElement, IntoElement, MouseButton, ParentElement, Render,
-    Styled, Subscription, Window, div,
+    AppContext, Context, Entity, InteractiveElement, IntoElement, MouseButton, ParentElement,
+    Render, Styled, Subscription, Window,
+    base::{NavMotion, NavStack, NavStackState},
+    div,
 };
 
 pub mod routes;
 
-use crate::app::routes::{AppRouter, Route, Router};
+use crate::app::routes::Navigator;
+use crate::pages::home::HomePage;
 use crate::shared::AppTheme;
 use crate::widgets::titlebar::titlebar;
 
 pub struct MainWindow {
-    _router_subscription: Subscription,
+    stack: Entity<NavStackState>,
+    _stack_subscription: Subscription,
 }
 
 impl MainWindow {
-    pub fn new(_window: &mut Window, cx: &mut Context<Self>) -> Self {
-        let router = cx.new(|_| Router::new(Route::Home));
-        cx.set_global(AppRouter(router.clone()));
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let stack = cx.new(|_| NavStackState::new());
+        let home = cx.new(|cx| HomePage::new(window, cx));
+        stack.update(cx, |stack, cx| stack.push(home, NavMotion::Immediate, cx));
+        cx.set_global(Navigator(stack.clone()));
 
-        let _router_subscription = cx.observe(&router, |_, _, cx| cx.notify());
+        let _stack_subscription = cx.observe(&stack, |_, _, cx| cx.notify());
 
         Self {
-            _router_subscription,
+            stack,
+            _stack_subscription,
         }
     }
 }
@@ -29,9 +36,6 @@ impl MainWindow {
 impl Render for MainWindow {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = cx.global::<AppTheme>().clone();
-
-        let router = cx.global::<AppRouter>().0.clone();
-        let current_page = router.update(cx, |r, cx| r.resolve_view(window, cx));
 
         div()
             .flex()
@@ -50,7 +54,7 @@ impl Render for MainWindow {
                     .flex_1()
                     .min_h_0()
                     .w_full()
-                    .child(current_page),
+                    .child(NavStack::new(&self.stack).size_full()),
             )
     }
 }

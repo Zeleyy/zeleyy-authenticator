@@ -118,6 +118,7 @@ impl HomeDeleteModalStrings {
 pub struct SettingsStrings {
     pub title: SharedString,
     pub appearance: SettingsAppearanceStrings,
+    pub language: SettingsLanguageStrings,
     pub security: SettingsSecurityStrings,
 }
 
@@ -126,8 +127,13 @@ pub struct SettingsAppearanceStrings {
     pub title: SharedString,
     pub theme: ThemeStrings,
     pub color_scheme: ColorSchemeStrings,
-    pub language: LabelDescriptionStrings,
     pub animation: LabelDescriptionStrings,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct SettingsLanguageStrings {
+    pub title: SharedString,
+    pub select: SharedString,
 }
 
 #[derive(Clone, Deserialize)]

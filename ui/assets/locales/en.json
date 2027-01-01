@@ -53,14 +53,14 @@
                 "purple": "Purple",
                 "blue": "Blue"
             },
-            "language": {
-                "label": "Language",
-                "description": "Choose interface language"
-            },
             "animation": {
                 "label": "Page animations",
                 "description": "Smooth page transitions"
             }
+        },
+        "language": {
+            "title": "Language",
+            "select": "Choose interface language"
         },
         "security": {
             "title": "Security",

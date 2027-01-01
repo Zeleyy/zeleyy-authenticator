@@ -150,7 +150,7 @@ impl RenderOnce for Button {
                 theme.primary_hover,
                 theme.primary_active,
                 theme.text_on_primary,
-                None,
+                Some(transparent_black()),
             ),
             ButtonVariant::Secondary => (
                 theme.bg_surface,
@@ -164,14 +164,14 @@ impl RenderOnce for Button {
                 theme.accent_hover,
                 theme.accent,
                 theme.text_on_accent,
-                None,
+                Some(transparent_black()),
             ),
             ButtonVariant::Danger => (
                 theme.danger,
                 theme.danger_hover,
                 theme.danger_hover,
                 theme.text_on_danger,
-                None,
+                Some(transparent_black()),
             ),
             ButtonVariant::Subtle => (
                 theme.primary_subtle_bg,
@@ -185,7 +185,7 @@ impl RenderOnce for Button {
                 theme.bg_surface,
                 theme.bg_surface_hover,
                 theme.text_primary,
-                None,
+                Some(transparent_black()),
             ),
         };
 

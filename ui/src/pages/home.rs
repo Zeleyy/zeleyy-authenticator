@@ -1,6 +1,6 @@
 use gpui_kit::{
-    AppContext, Context, Entity, ParentElement, Render, Styled, Window, base::input::InputState,
-    div,
+    AppContext, Context, Entity, ParentElement, Render, Styled, Subscription, Window,
+    base::input::InputState, div,
 };
 
 use crate::{
@@ -14,6 +14,7 @@ use crate::{
 pub struct HomePage {
     search_input: Entity<InputState>,
     is_drawer_open: bool,
+    _i18n_subscription: Subscription,
 }
 
 impl HomePage {
@@ -23,9 +24,16 @@ impl HomePage {
         let search_input =
             cx.new(|cx| InputState::new(window, cx).placeholder(t.home.search.placeholder.clone()));
 
+        let _i18n_subscription = cx.observe_global_in::<I18n>(window, |this, window, cx| {
+            let text = cx.global::<I18n>().home.search.placeholder.clone();
+            this.search_input
+                .update(cx, |input, cx| input.set_placeholder(text, window, cx));
+        });
+
         Self {
             search_input,
             is_drawer_open: false,
+            _i18n_subscription,
         }
     }
 }

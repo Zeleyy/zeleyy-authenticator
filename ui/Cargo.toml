@@ -1,7 +1,9 @@
 [package]
 name = "ui"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+description.workspace = true
 
 [[bin]]
 name = "zeleyy-authenticator"
@@ -19,3 +21,4 @@ gpui-kit = "1.2.0"
 palette = "0.7.7"
 rust-embed = "8.14.0"
 dirs = "7.0.0"
+semver = "1.0.28"

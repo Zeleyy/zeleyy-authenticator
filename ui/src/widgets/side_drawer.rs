@@ -6,7 +6,7 @@ use gpui_kit::{
         animation::ease_in_out_cubic,
         motion::{Presence, Transition},
     },
-    div, px, rems,
+    div, px, rems, svg,
 };
 use std::time::Duration;
 
@@ -103,6 +103,13 @@ impl RenderOnce for SideDrawer {
                                     .w_full()
                                     .items_center()
                                     .justify_start()
+                                    .gap_2()
+                                    .child(
+                                        svg()
+                                            .size(px(16.))
+                                            .path("icons/settings.svg")
+                                            .text_color(theme.primary),
+                                    )
                                     .child(t.settings.title.clone()),
                             )
                             .on_click(move |_, window, cx| {

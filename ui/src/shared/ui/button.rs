@@ -22,10 +22,12 @@ pub enum ButtonVariant {
 
 #[derive(Default, Clone, Copy, PartialEq, Eq)]
 pub enum ButtonSize {
+    Xs,
     Sm,
     #[default]
     Md,
-    Icon,
+    Lg,
+    Xl,
 }
 
 #[derive(IntoElement)]
@@ -40,6 +42,7 @@ pub struct Button {
     full_width: bool,
     selected: bool,
     stop_propagation: bool,
+    square: bool,
     on_click: Option<Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>>,
 }
 
@@ -56,6 +59,7 @@ impl Button {
             full_width: false,
             selected: false,
             stop_propagation: false,
+            square: false,
             on_click: None,
         }
     }
@@ -96,6 +100,11 @@ impl Button {
 
     pub fn size(mut self, size: ButtonSize) -> Self {
         self.size = size;
+        self
+    }
+
+    pub fn square(mut self) -> Self {
+        self.square = true;
         self
     }
 
@@ -189,10 +198,12 @@ impl RenderOnce for Button {
             ),
         };
 
-        let (height, px_val, icon_size, is_square) = match self.size {
-            ButtonSize::Sm => (px(28.0), px(10.0), px(14.0), false),
-            ButtonSize::Md => (px(34.0), px(14.0), px(16.0), false),
-            ButtonSize::Icon => (px(32.0), px(0.0), px(16.0), true),
+        let (height, px_val, icon_size) = match self.size {
+            ButtonSize::Xs => (px(22.0), px(8.0), px(12.0)),
+            ButtonSize::Sm => (px(28.0), px(10.0), px(14.0)),
+            ButtonSize::Md => (px(34.0), px(14.0), px(16.0)),
+            ButtonSize::Lg => (px(40.0), px(18.0), px(20.0)),
+            ButtonSize::Xl => (px(46.0), px(22.0), px(24.0)),
         };
 
         div()
@@ -202,8 +213,8 @@ impl RenderOnce for Button {
             .justify_center()
             .gap_2()
             .h(height)
-            .when(is_square, |this| this.w(height))
-            .when(!is_square, |this| this.px(px_val))
+            .when(self.square, |this| this.w(height))
+            .when(!self.square, |this| this.px(px_val))
             .rounded_md()
             .bg(bg)
             .text_color(text_color)

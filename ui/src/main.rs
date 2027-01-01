@@ -3,6 +3,7 @@
 use gpui_kit::{
     App, AppContext, Bounds, TaskExt, TitlebarOptions, WindowBounds, WindowOptions, point, px, size,
 };
+use ui::APP_DISPLAY_NAME;
 use ui::app::MainWindow;
 use ui::shared::{APP_ID, AppAssets, config};
 
@@ -21,7 +22,7 @@ fn main() {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
                     window_min_size: Some(size(px(300.0), px(400.0))),
                     titlebar: Some(TitlebarOptions {
-                        title: Some("Zeleyy Authenticator".into()),
+                        title: Some(APP_DISPLAY_NAME.into()),
                         appears_transparent: true,
                         traffic_light_position: Some(point(px(9.0), px(9.0))),
                         ..Default::default()

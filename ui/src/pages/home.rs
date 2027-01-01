@@ -62,7 +62,8 @@ impl Render for HomePage {
                         Input::new(&self.search_input).prefix(
                             Button::new("sidebar-button")
                                 .ghost()
-                                .size(ButtonSize::Icon)
+                                .size(ButtonSize::Sm)
+                                .square()
                                 .stop_propagation()
                                 .icon("icons/menu.svg")
                                 .on_click(cx.listener(|this, _, _, cx| {
@@ -71,6 +72,14 @@ impl Render for HomePage {
                                 })),
                         ),
                     ),
+            )
+            .child(
+                div().absolute().bottom_2().right_2().child(
+                    Button::new("home-fab")
+                        .icon("icons/plus.svg")
+                        .size(ButtonSize::Xl)
+                        .square(),
+                ),
             )
             .child(
                 SideDrawer::new("home-side-drawer", self.is_drawer_open).on_close(move |_, cx| {

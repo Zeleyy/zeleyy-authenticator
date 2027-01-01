@@ -7,7 +7,8 @@
         "save": "Сохранить",
         "saving": "Сохранение...",
         "edit": "Изменить",
-        "delete": "Удалить"
+        "delete": "Удалить",
+        "update": "Обновить"
     },
     "error": {
         "unknown": "Неизвестная ошибка"
@@ -68,12 +69,24 @@
                 "label": "PIN-код",
                 "description": "Запрашивать PIN-код при запуске"
             }
-        }
-    },
-    "about": {
-        "title": "О приложении",
-        "details": {
-            "title": "Детали",
+        },
+        "updates": {
+            "title": "Обновления",
+            "current_version": "Текущая версия",
+            "latest_version": "Последняя версия",
+            "status": {
+                "idle": "Нажмите кнопку, чтобы проверить наличие обновлений",
+                "checking": "Проверка наличия обновлений...",
+                "available": "Доступна версия {{version}}",
+                "not_available": "У вас установлена последняя версия"
+            },
+            "action": {
+                "check": "Проверить обновления",
+                "install": "Установить обновление"
+            }
+        },
+        "about": {
+            "title": "О приложении",
             "name": {
                 "label": "Название",
                 "description": "Zeleyy Authenticator"
@@ -81,26 +94,7 @@
             "author": {
                 "label": "Автор",
                 "description": "Разработчик приложения"
-            }
-        },
-        "updates": {
-            "title": "Обновления",
-            "version": {
-                "label": "Версия приложения",
-                "button": "Обновление"
             },
-            "modal": {
-                "title": "Проверка обновлений",
-                "current": "Текущая версия",
-                "latest": "Последняя версия",
-                "available": "Доступна новая версия!",
-                "not_available": "У вас последняя версия",
-                "update_button": "Обновить",
-                "go_to_releases": "Перейти к релизам"
-            }
-        },
-        "links": {
-            "title": "Ссылки",
             "github": {
                 "label": "GitHub",
                 "description": "Исходный код"
@@ -109,11 +103,8 @@
                 "label": "Сообщить о проблеме",
                 "description": "Bug report или предложение",
                 "link": "Создать issue"
-            }
-        },
-        "license": {
-            "title": "Лицензия",
-            "type": {
+            },
+            "license": {
                 "label": "Тип лицензии",
                 "description": "Распространяется бесплатно"
             }

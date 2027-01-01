@@ -9420,6 +9420,7 @@ dependencies = [
  "gpui-kit",
  "palette",
  "rust-embed",
+ "semver",
  "serde",
  "serde_json",
  "winresource",

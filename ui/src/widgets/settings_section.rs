@@ -57,6 +57,17 @@ impl RenderOnce for SettingsSection {
     ) -> impl gpui_kit::prelude::IntoElement {
         let theme = cx.global::<AppTheme>();
 
+        let len = self.children.len();
+        let border_color = theme.border_subtle;
+
+        let items = self.children.into_iter().enumerate().map(|(i, child)| {
+            div()
+                .when(i + 1 < len, |this| {
+                    this.border_b_1().border_color(border_color).pb_2()
+                })
+                .child(child)
+        });
+
         div()
             .id(self.id)
             .flex()
@@ -123,13 +134,6 @@ impl RenderOnce for SettingsSection {
                     )
                     .when_some(self.actions, |this, actions| this.child(actions)),
             )
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .gap_2()
-                    .p_2()
-                    .children(self.children),
-            )
+            .child(div().flex().flex_col().gap_2().p_2().children(items))
     }
 }

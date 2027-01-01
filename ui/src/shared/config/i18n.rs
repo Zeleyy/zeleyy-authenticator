@@ -33,6 +33,20 @@ impl Locale {
     }
 }
 
+pub trait StringFormatExt {
+    fn format_args(&self, args: &[(&str, &str)]) -> SharedString;
+}
+
+impl StringFormatExt for SharedString {
+    fn format_args(&self, args: &[(&str, &str)]) -> SharedString {
+        let mut res = self.to_string();
+        for (key, val) in args {
+            res = res.replace(&format!("{{{{{key}}}}}"), val);
+        }
+        res.into()
+    }
+}
+
 #[derive(Clone, Deserialize)]
 pub struct I18n {
     #[serde(skip)]
@@ -43,7 +57,6 @@ pub struct I18n {
     pub auth: AuthStrings,
     pub home: HomeStrings,
     pub settings: SettingsStrings,
-    pub about: AboutStrings,
     pub add: AddStrings,
     pub edit: EditStrings,
 }
@@ -60,6 +73,7 @@ pub struct CommonStrings {
     pub saving: SharedString,
     pub edit: SharedString,
     pub delete: SharedString,
+    pub update: SharedString,
 }
 
 #[derive(Clone, Deserialize)]
@@ -110,7 +124,7 @@ pub struct HomeDeleteModalStrings {
 
 impl HomeDeleteModalStrings {
     pub fn confirm_with(&self, name: &str) -> SharedString {
-        self.confirm.replace("{{name}}", name).into()
+        self.confirm.format_args(&[("name", name)])
     }
 }
 
@@ -120,6 +134,8 @@ pub struct SettingsStrings {
     pub appearance: SettingsAppearanceStrings,
     pub language: SettingsLanguageStrings,
     pub security: SettingsSecurityStrings,
+    pub updates: SettingsUpdatesStrings,
+    pub about: SettingsAboutStrings,
 }
 
 #[derive(Clone, Deserialize)]
@@ -140,6 +156,45 @@ pub struct SettingsLanguageStrings {
 pub struct SettingsSecurityStrings {
     pub title: SharedString,
     pub pin: LabelDescriptionStrings,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct SettingsUpdatesStrings {
+    pub title: SharedString,
+    pub current_version: SharedString,
+    pub latest_version: SharedString,
+    pub status: UpdatesStatusStrings,
+    pub action: UpdatesActionStrings,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct UpdatesStatusStrings {
+    pub idle: SharedString,
+    pub checking: SharedString,
+    pub available: SharedString,
+    pub not_available: SharedString,
+}
+
+impl UpdatesStatusStrings {
+    pub fn available_with(&self, version: &str) -> SharedString {
+        self.available.format_args(&[("version", version)])
+    }
+}
+
+#[derive(Clone, Deserialize)]
+pub struct UpdatesActionStrings {
+    pub check: SharedString,
+    pub install: SharedString,
+}
+
+#[derive(Clone, Deserialize)]
+pub struct SettingsAboutStrings {
+    pub title: SharedString,
+    pub name: LabelDescriptionStrings,
+    pub author: LabelDescriptionStrings,
+    pub github: LabelDescriptionStrings,
+    pub report: AboutReportStrings,
+    pub license: LabelDescriptionStrings,
 }
 
 #[derive(Clone, Deserialize)]
@@ -165,15 +220,6 @@ pub struct LabelDescriptionStrings {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct AboutStrings {
-    pub title: SharedString,
-    pub details: AboutDetailsStrings,
-    pub updates: AboutUpdatesStrings,
-    pub links: AboutLinksStrings,
-    pub license: AboutLicenseStrings,
-}
-
-#[derive(Clone, Deserialize)]
 pub struct AboutDetailsStrings {
     pub title: SharedString,
     pub name: LabelDescriptionStrings,
@@ -181,47 +227,10 @@ pub struct AboutDetailsStrings {
 }
 
 #[derive(Clone, Deserialize)]
-pub struct AboutUpdatesStrings {
-    pub title: SharedString,
-    pub version: AboutVersionStrings,
-    pub modal: AboutUpdatesModalStrings,
-}
-
-#[derive(Clone, Deserialize)]
-pub struct AboutVersionStrings {
-    pub label: SharedString,
-    pub button: SharedString,
-}
-
-#[derive(Clone, Deserialize)]
-pub struct AboutUpdatesModalStrings {
-    pub title: SharedString,
-    pub current: SharedString,
-    pub latest: SharedString,
-    pub available: SharedString,
-    pub not_available: SharedString,
-    pub update_button: SharedString,
-    pub go_to_releases: SharedString,
-}
-
-#[derive(Clone, Deserialize)]
-pub struct AboutLinksStrings {
-    pub title: SharedString,
-    pub github: LabelDescriptionStrings,
-    pub report: AboutReportStrings,
-}
-
-#[derive(Clone, Deserialize)]
 pub struct AboutReportStrings {
     pub label: SharedString,
     pub description: SharedString,
     pub link: SharedString,
-}
-
-#[derive(Clone, Deserialize)]
-pub struct AboutLicenseStrings {
-    pub title: SharedString,
-    pub r#type: LabelDescriptionStrings,
 }
 
 #[derive(Clone, Deserialize)]

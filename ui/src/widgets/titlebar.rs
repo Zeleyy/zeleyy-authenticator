@@ -4,7 +4,10 @@ use gpui_kit::{
     svg,
 };
 
-use crate::shared::{AppConfig, AppTheme, ThemeMode};
+use crate::{
+    APP_DISPLAY_NAME,
+    shared::{AppConfig, AppTheme, ThemeMode},
+};
 
 pub fn titlebar(window: &Window, theme: &AppTheme, cx: &App) -> impl IntoElement {
     let mode = cx.global::<AppConfig>().theme;
@@ -85,7 +88,7 @@ fn drag_area(theme: &AppTheme) -> impl IntoElement {
                 .font_semibold()
                 .whitespace_nowrap()
                 .text_color(theme.text_primary)
-                .child("Zeleyy Authenticator"),
+                .child(APP_DISPLAY_NAME),
         )
 }
 
